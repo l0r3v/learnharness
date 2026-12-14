@@ -57,6 +57,30 @@ See [Getting started](docs/getting-started.md) for model setup, dictation, files
 
 All three platforms support in-app updates.
 
+### Nix
+
+A flake is provided for NixOS and other Nix systems. It builds the desktop app from source and provides a development shell.
+
+```nix
+inputs.learnharness.url = "github:amosblomqvist/learnharness";
+```
+
+Add the package to `environment.systemPackages` (or `home.packages`):
+
+```nix
+environment.systemPackages = [
+  inputs.learnharness.packages.${pkgs.stdenv.hostPlatform.system}.default
+];
+```
+
+Try it without installing:
+
+```bash
+nix run github:amosblomqvist/learnharness
+```
+
+`nix develop` provides Node.js for working on the source checkout. The package builds from source, so the first build takes a while; it is not currently served by a binary cache.
+
 ## Your keys, your data
 
 - **Your keys and models.** No LearnHarness subscription or markup. Billing depends on your provider, CLI configuration, subscription, or local setup. The live cost meter estimates known API costs, not subscription, CLI, or custom-endpoint charges.

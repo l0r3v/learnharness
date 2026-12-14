@@ -29,3 +29,8 @@ xai-credentials.json*
 
 # dev-fresh launcher scratch (fresh-user sim): disposable per launch
 .fresh-data/
+
+# Nix build outputs and dev-shell state
+/result
+/result-*
+.direnv/
