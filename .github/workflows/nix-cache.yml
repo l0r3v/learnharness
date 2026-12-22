@@ -1,0 +1,28 @@
+name: Nix cache
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "Ref da buildare (branch, tag o SHA)"
+        required: false
+        default: main
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Nix build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref || github.ref }}
+      - uses: cachix/install-nix-action@v31
+      - uses: cachix/cachix-action@v15
+        with:
+          name: learnharness
+          authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
+      - run: nix build .#default --no-link --print-out-paths
